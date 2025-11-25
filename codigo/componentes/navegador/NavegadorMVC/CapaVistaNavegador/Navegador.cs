@@ -404,15 +404,8 @@ namespace Capa_Vista_Navegador
         // Creacion Metodo: crea instancia y llama metodo de reporteador  
         private void Btn_imprimir_Click_1(object sender, EventArgs e)
         {
-            try
-            {
-                Frm_Reportes rpt = new Frm_Reportes();
-                rpt.reporteAplicacion(IPkId_Aplicacion);
-            }
-            catch
-            {
-                MessageBox.Show("Ha ocurrido un error conectando a reporteadors");
-            }
+            Frm_Reportes frm = new Frm_Reportes();
+            frm.Show();
         }
         
         private void Btn_refrescar_Click(object sender, EventArgs e)
@@ -521,17 +514,7 @@ namespace Capa_Vista_Navegador
 
         private void Btn_ayuda_Click(object sender, EventArgs e)
         {
-            // ======================= Btn Ayuda = Stevens Cambranes = 8/10/2025 =======================
-            try
-            {
-                string sRutaAyuda = Path.GetFullPath(Path.Combine(Application.StartupPath, @"..\..\..\..\ManualNavegador\Ayuda_Navegador.chm"));
-                // este archivo se metio directamente en el directorio CapaVistaNavegador y la carpeta tendria que aparecer con los HTML
-                Help.ShowHelp(this, sRutaAyuda, "Manual_De_Usuario_Navegador.html");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al abrir la ayuda: " + ex.Message);
-            }
+            Help.ShowHelp(this, "AyudaRisko/AyudaRiskoCAP.chm", "MDI.html");
         }
 
         // ======================= Salir/Exit = Fernando Miranda = 20/09/2025 =======================
