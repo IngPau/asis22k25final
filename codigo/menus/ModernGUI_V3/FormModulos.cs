@@ -8,6 +8,11 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Capa_Controlador_Bancos;
+using Capa_Controlador_Seguridad;
+using Capa_Vista_Bancos;
+using Capa_Vista_Seguridad;
+
 
 namespace Interfac_V3
 {
@@ -36,8 +41,18 @@ namespace Interfac_V3
 
         private void btnSeguridad_Click(object sender, EventArgs e)
         {
+            //Mostrar Splash
+            using (var splash = new Capa_Vista_Seguridad.Frm_Slash())
+            {
+                splash.ShowDialog();
+            }
             //FormPrincipal forma = new FormPrincipal();
             //forma.Show();
+            // Mostrar el Login
+            Capa_Vista_Seguridad.Frm_Login frm = new Capa_Vista_Seguridad.Frm_Login();
+            frm.FormClosed += (s, args) => this.Show();
+            frm.Show();
+            this.Hide();
         }
 
         private void btnSalir_Click(object sender, EventArgs e)
@@ -57,8 +72,18 @@ namespace Interfac_V3
 
         private void btnPropio_Click(object sender, EventArgs e)
         {
+            //Mostrar Splash
+            using (var splash = new Capa_Vista_Bancos.Frm_Slash())
+            {
+                splash.ShowDialog();
+            }
             //FormPrincipal forma = new FormPrincipal();
             //forma.Show();
+            // Mostrar el Login
+            Capa_Vista_Bancos.Frm_Login frm = new Capa_Vista_Bancos.Frm_Login();
+            frm.FormClosed += (s, args) => this.Show();
+            frm.Show();
+            this.Hide();
         }
     }
 }
